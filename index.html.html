@@ -1,0 +1,2205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>Newborn Care &amp; Immunization Guide (0–12 Months)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@300..900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Vitals style tokens */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      --primary: #0f7c8a;
+      --primary-hover: #0b626d;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --tertiary-container: #e6f4ec;
+      --error: #b3261e;
+      --error-container: #fceeed;
+      --on-error: #ffffff;
+
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      --font-headline: 'Figtree', sans-serif;
+      --font-body: 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Figtree', sans-serif;
+
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* Shared foundation tokens */
+      --positive: #2e7d4f;
+      --warning: #b86e00;
+      --warning-container: #fef4e0;
+      --on-warning-container: #7a4600;
+      --focus: #0f7c8a;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.25rem, 1.45rem + 3.2vw, 3.5rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.25rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      letter-spacing: -0.015em;
+      line-height: 1.08;
+      margin-top: var(--space-sm);
+      max-width: 22ch;
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.015em;
+      line-height: 1.12;
+      margin-top: var(--space-xs);
+      max-width: 34ch;
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    .lede {
+      font-family: var(--font-body);
+      font-size: 1.125rem;
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: var(--space-md) 0 0;
+    }
+
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    /* Section bands */
+    .band-wash {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      border: var(--card-border);
+    }
+
+    .section-header {
+      margin-bottom: var(--space-lg);
+    }
+
+    /* Hero & anchor navigation */
+    .hero {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-sm);
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+
+    .jump-link {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-sm) var(--space-xs);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-bottom: 3px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .jump-link:hover,
+    .jump-link.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Status cards & key figures */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="amber"] { border-left-color: var(--warning); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+
+    .figure-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .figure-caption {
+      font-size: 0.9375rem;
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+    }
+
+    .figure-caption[data-status="ok"] { color: var(--secondary); }
+    .figure-caption[data-status="alert"] { color: var(--error); }
+
+    /* Chips */
+    .chip {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--tertiary-container);
+      color: var(--secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="amber"] {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+    .chip[data-status="alert"] {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Buttons & controls */
+    .btn {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-low);
+    }
+
+    .btn-ghost {
+      background: var(--background);
+      color: var(--on-surface-variant);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    .btn[disabled] {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Segmented toggle */
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .segmented-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--surface-container-low);
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+    }
+
+    .seg-btn {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: none;
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .seg-btn:hover {
+      color: var(--on-surface);
+      background: var(--surface-container);
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: var(--background);
+      color: var(--primary);
+      box-shadow: var(--card-lift);
+    }
+
+    /* Section 1: Milestone Explorer */
+    .milestone-layout {
+      display: grid;
+      grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .milestone-rail {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .milestone-step {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: center;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .milestone-step.active {
+      background: var(--surface-container-low);
+      box-shadow: inset 4px 0 0 var(--primary);
+    }
+
+    .milestone-check-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .milestone-check-btn[aria-pressed="true"] {
+      background: var(--tertiary);
+      border-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .milestone-select-btn {
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      font-family: inherit;
+    }
+
+    .milestone-age {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    .milestone-summary {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.35;
+    }
+
+    .milestone-detail {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      box-shadow: var(--card-lift);
+    }
+
+    .detail-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .vaccine-list {
+      display: grid;
+      gap: var(--space-sm);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .vaccine-item {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      border: var(--card-border);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .vaccine-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+
+    .vaccine-desc {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    .progress-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      margin-top: var(--space-md);
+    }
+
+    .progress-track {
+      flex: 1 1 200px;
+      height: 10px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+      width: 0%;
+    }
+
+    /* Callouts */
+    .callout {
+      background: var(--primary-container);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-primary-container);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .callout-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-primary-container);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .callout[data-status="amber"] {
+      background: var(--warning-container);
+      border-left-color: var(--warning);
+      color: var(--on-warning-container);
+    }
+    .callout[data-status="amber"] .callout-title {
+      color: var(--on-warning-container);
+    }
+
+    /* Section 2: Reference Band & Interactive Triage */
+    .viz-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .viz-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .viz-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+    }
+
+    .svg-frame {
+      width: 100%;
+      min-height: 220px;
+      overflow: visible;
+    }
+
+    .triage-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .symptom-groups {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .symptom-group-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .symptom-chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .symptom-btn {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .symptom-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .symptom-btn[aria-pressed="true"][data-tier="green"] {
+      background: var(--tertiary-container);
+      color: var(--secondary);
+      box-shadow: inset 0 0 0 2px var(--tertiary);
+    }
+
+    .symptom-btn[aria-pressed="true"][data-tier="amber"] {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+      box-shadow: inset 0 0 0 2px var(--warning);
+    }
+
+    .symptom-btn[aria-pressed="true"][data-tier="red"] {
+      background: var(--error-container);
+      color: var(--error);
+      box-shadow: inset 0 0 0 2px var(--error);
+    }
+
+    .triage-result-panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--tertiary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      box-shadow: var(--card-lift);
+    }
+
+    .triage-result-panel[data-tier="amber"] { border-left-color: var(--warning); }
+    .triage-result-panel[data-tier="red"] { border-left-color: var(--error); }
+
+    .triage-steps {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Section 3: 6 Reassuring FAQs */
+    .faq-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .faq-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .faq-card.open {
+      box-shadow: var(--card-lift);
+    }
+
+    .faq-trigger {
+      width: 100%;
+      text-align: left;
+      background: var(--background);
+      border: none;
+      padding: var(--space-md) var(--space-lg);
+      min-height: 56px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-family: inherit;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .faq-trigger:hover {
+      background: var(--surface-container-low);
+    }
+
+    .faq-q-wrap {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .faq-q-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      line-height: 1.3;
+      color: var(--on-surface);
+    }
+
+    .faq-body {
+      padding: 0 var(--space-lg) var(--space-lg);
+      border-top: 1px solid var(--outline-variant);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .faq-body[hidden] {
+      display: none;
+    }
+
+    .faq-reassurance {
+      padding-top: var(--space-md);
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+      font-weight: 700;
+    }
+
+    .faq-triage-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .triage-box {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--tertiary);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+
+    .triage-box[data-tier="amber"] {
+      border-left-color: var(--warning);
+      background: var(--warning-container);
+    }
+
+    .triage-box[data-tier="red"] {
+      border-left-color: var(--error);
+      background: var(--error-container);
+    }
+
+    .triage-box-head {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+    .triage-box[data-tier="amber"] .triage-box-head { color: var(--on-warning-container); }
+    .triage-box[data-tier="red"] .triage-box-head { color: var(--error); }
+
+    .triage-box ul {
+      margin: 0;
+      padding-left: 1.15rem;
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.9375rem;
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+
+    .faq-footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section 4: Guardrails & Vault Checklist */
+    .card-wrapper { container-type: inline-size; }
+
+    .two-col-section {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .rule-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .rule-item {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .checklist-table {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .checklist-row {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+    }
+
+    .checklist-row-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    /* Clinician Sign-Off & Export */
+    .signoff-panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .field label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .field input,
+    .field select {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      width: 100%;
+    }
+
+    .field select {
+      padding-right: var(--space-xl);
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--primary);
+      outline: 2px solid var(--focus);
+      outline-offset: 1px;
+    }
+
+    .inline-feedback {
+      font-size: 0.9375rem;
+      color: var(--secondary);
+      min-height: 1.4em;
+    }
+
+    /* Sources footer */
+    .sources-footer {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    /* Container query example for card internals */
+    @container (min-width: 480px) {
+      .card-inner-split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-md);
+      }
+    }
+    @container (max-width: 479px) {
+      .card-inner-split {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-sm);
+      }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 780px) {
+      .milestone-layout,
+      .triage-grid,
+      .two-col-section {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .band-wash {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <main class="page-grid">
+
+      <!-- Opening Header & Key Readings -->
+      <header class="hero" id="top">
+        <div>
+          <span class="kicker">
+            <i data-lucide="shield-check" style="width:16px;height:16px;" aria-hidden="true"></i>
+            Newborn Care &amp; Immunization Guide · 0–12 Months
+          </span>
+          <h1 class="title">Calm, verified guidance for your baby’s first year</h1>
+          <p class="lede">
+            Caring for a newborn while navigating vaccinations can feel overwhelming, especially late at night. This guide turns verified paediatric triage rules and 0–12 month immunization milestones into plain-language steps—showing what is normal at home, when to call your paediatrician, and when to seek urgent care.
+          </p>
+        </div>
+
+        <div class="hero-meta-row">
+          <span class="chip">Traffic Light Safety Triage</span>
+          <span class="chip" data-status="info">Zero-Hallucination Grounded</span>
+          <span class="chip" data-status="info">No Automated Medication Dosing</span>
+        </div>
+
+        <div class="card-grid" aria-label="Core reference readings">
+          <article class="status-card" data-status="info">
+            <span class="figure-label">Schedule Span</span>
+            <span class="figure-value">6 Checkpoints</span>
+            <span class="figure-caption">Birth through 12 months across India IAP/UIP and US/AAP schedules</span>
+          </article>
+
+          <article class="status-card" data-status="ok">
+            <span class="figure-label">Expected Reaction Window</span>
+            <span class="figure-value">24–48 Hours</span>
+            <span class="figure-caption" data-status="ok">Typical duration for mild fever, sleepiness, or local tenderness</span>
+          </article>
+
+          <article class="status-card" data-status="alert">
+            <span class="figure-label">Young Infant Fever Flag</span>
+            <span class="figure-value">38.0°C / 100.4°F</span>
+            <span class="figure-caption" data-status="alert">Under 3 months: requires prompt clinical evaluation</span>
+          </article>
+        </div>
+
+        <nav class="jump-nav" aria-label="Guide sections">
+          <a class="jump-link active" href="#milestones" onclick="markJumpActive(this)">1. Milestone Roadmap</a>
+          <a class="jump-link" href="#triage" onclick="markJumpActive(this)">2. Reaction Triage</a>
+          <a class="jump-link" href="#faqs" onclick="markJumpActive(this)">3. Six Parent FAQs</a>
+          <a class="jump-link" href="#guardrails" onclick="markJumpActive(this)">4. Guardrails &amp; Sources</a>
+        </nav>
+      </header>
+
+      <!-- Section 1: 0–12 Month Immunization Roadmap -->
+      <section class="band-wash" id="milestones" aria-labelledby="milestones-heading">
+        <div class="section-header">
+          <span class="kicker">0–12 Month Immunization Schedule</span>
+          <h2 class="section-title" id="milestones-heading">How first-year vaccines build protection step by step</h2>
+          <p class="lede">
+            Explore each milestone from birth to 12 months, switch between the India (IAP / UIP) framework and the US / AAP cadence note, and check off completed visits as your baby grows.
+          </p>
+        </div>
+
+        <div class="control-bar">
+          <div class="segmented-group" role="group" aria-label="Schedule context">
+            <button type="button" class="seg-btn" id="ctx-india" aria-pressed="true" onclick="setScheduleContext('india')">India Context (IAP / UIP)</button>
+            <button type="button" class="seg-btn" id="ctx-us" aria-pressed="false" onclick="setScheduleContext('us')">US / AAP Comparison</button>
+          </div>
+          <span class="chip" data-status="info" id="context-badge">Viewing India IAP / UIP Milestones</span>
+        </div>
+
+        <div class="milestone-layout">
+          <div class="milestone-rail" id="milestone-rail" role="list" aria-label="Immunization age checkpoints">
+            <!-- Populated by JS -->
+          </div>
+
+          <article class="milestone-detail" id="milestone-detail" aria-live="polite">
+            <!-- Populated by JS -->
+          </article>
+        </div>
+
+        <div class="progress-strip">
+          <div style="display:grid;gap:var(--space-xs);">
+            <span class="figure-label">Your Visit Tracker</span>
+            <span id="milestone-progress-text" style="font-weight:700;font-size:0.9375rem;">0 of 6 milestone visits marked complete</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="milestone-progress-bar"></div>
+          </div>
+          <button type="button" class="btn btn-ghost" id="reset-milestones-btn" onclick="resetMilestones(this)">Reset tracker</button>
+        </div>
+      </section>
+
+      <!-- Section 2: Target Reference Bands & Interactive Triage -->
+      <section id="triage" aria-labelledby="triage-heading">
+        <div class="section-header">
+          <span class="kicker">Safety-First Traffic Light Triage</span>
+          <h2 class="section-title" id="triage-heading">Tell normal recovery apart from signs that need a call or emergency care</h2>
+          <p class="lede">
+            Most post-vaccine reactions are mild and settle within 48 hours. Use the reference bands below and select what you are observing right now to see calm, structured next steps.
+          </p>
+        </div>
+
+        <div class="viz-card" style="margin-bottom:var(--space-lg);">
+          <div class="viz-header">
+            <h3 class="viz-title">Target reference bands for newborn temperature and post-vaccine recovery</h3>
+            <span class="chip">Green band = expected / normal range</span>
+          </div>
+          <svg class="svg-frame" viewBox="0 0 760 230" role="img" aria-label="Reference bands showing normal newborn temperature between 35.5 and 38.0 degrees Celsius and normal post-vaccine reaction window within 48 hours">
+            <!-- Panel 1: Temperature Reference Band -->
+            <text x="16" y="22" font-family="Figtree, sans-serif" font-size="13" font-weight="700" fill="var(--on-surface)">Newborn Temperature Thresholds (WHO ENC 2 &amp; Under-3-Month Rule)</text>
+
+            <!-- Scale backdrop -->
+            <rect x="16" y="42" width="728" height="44" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"></rect>
+            <!-- Low danger zone < 35.5 -->
+            <rect x="16" y="42" width="160" height="44" rx="6" fill="var(--error)" fill-opacity="0.12"></rect>
+            <!-- Normal range band 35.5 - 38.0 -->
+            <rect x="176" y="42" width="380" height="44" fill="var(--tertiary)" fill-opacity="0.16"></rect>
+            <!-- High fever zone >= 38.0 -->
+            <rect x="556" y="42" width="188" height="44" rx="6" fill="var(--error)" fill-opacity="0.14"></rect>
+
+            <!-- Dashed threshold lines -->
+            <line x1="176" y1="34" x2="176" y2="96" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="4 3"></line>
+            <line x1="556" y1="34" x2="556" y2="96" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="4 3"></line>
+
+            <!-- Labels -->
+            <text x="96" y="68" text-anchor="middle" font-family="Figtree, sans-serif" font-size="12" font-weight="700" fill="var(--error)">&lt; 35.5°C Danger</text>
+            <text x="366" y="62" text-anchor="middle" font-family="Figtree, sans-serif" font-size="13" font-weight="700" fill="var(--secondary)">Normal Reference Range (35.5°C – 37.9°C)</text>
+            <text x="366" y="79" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-size="11.5" fill="var(--on-surface-variant)">Monitor comfortably; mild low-grade warmth after shots can occur</text>
+            <text x="650" y="62" text-anchor="middle" font-family="Figtree, sans-serif" font-size="12" font-weight="700" fill="var(--error)">≥ 38.0°C (100.4°F)</text>
+            <text x="650" y="79" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-size="11" fill="var(--error)">Urgent eval if &lt; 3 mos</text>
+
+            <!-- Panel 2: Post-Vaccine Timeline Band -->
+            <text x="16" y="132" font-family="Figtree, sans-serif" font-size="13" font-weight="700" fill="var(--on-surface)">Post-Vaccine Reaction Duration (Mild Fever, Fussiness, Sleepiness, Site Tenderness)</text>
+
+            <rect x="16" y="148" width="728" height="44" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"></rect>
+            <!-- Green 0-48h band -->
+            <rect x="16" y="148" width="460" height="44" rx="6" fill="var(--tertiary)" fill-opacity="0.16"></rect>
+            <!-- Amber >48h band -->
+            <rect x="476" y="148" width="268" height="44" rx="6" fill="var(--data-3)" fill-opacity="0.15"></rect>
+
+            <line x1="476" y1="140" x2="476" y2="202" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="4 3"></line>
+
+            <text x="246" y="168" text-anchor="middle" font-family="Figtree, sans-serif" font-size="13" font-weight="700" fill="var(--secondary)">0 – 48 Hours: Expected Comfort Window (Green)</text>
+            <text x="246" y="185" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-size="11.5" fill="var(--on-surface-variant)">Rest, feeding, and home monitoring; note &gt;3h inconsolable crying escalates to Amber</text>
+
+            <text x="610" y="168" text-anchor="middle" font-family="Figtree, sans-serif" font-size="12.5" font-weight="700" fill="var(--on-warning-container)">&gt; 48 Hours: Call Paediatrician (Amber)</text>
+            <text x="610" y="185" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-size="11" fill="var(--on-surface-variant)">Fever persisting beyond 48h warrants a call</text>
+
+            <!-- Bottom caption -->
+            <text x="16" y="220" font-family="Atkinson Hyperlegible, sans-serif" font-size="11.5" fill="var(--on-surface-variant)">Sources: 01_Newborn_Immunization_Milestones_and_Reassurance_Template, 00_Master_Prompt_and_Newborn_Protocol_Template, WHO ENC 2.</text>
+          </svg>
+        </div>
+
+        <div class="triage-grid">
+          <div class="symptom-groups" role="group" aria-label="Select a newborn observation to view triage guidance">
+            <div class="symptom-group-card">
+              <span class="figure-label">Normal &amp; Expected (Green)</span>
+              <div class="symptom-chip-list">
+                <button type="button" class="symptom-btn" data-tier="green" data-id="mild-fever" aria-pressed="true" onclick="selectTriage('mild-fever')">Mild fever &amp; fussiness (≤ 48h)</button>
+                <button type="button" class="symptom-btn" data-tier="green" data-id="site-redness" aria-pressed="false" onclick="selectTriage('site-redness')">Mild redness or tenderness at site</button>
+                <button type="button" class="symptom-btn" data-tier="green" data-id="bcg-scar" aria-pressed="false" onclick="selectTriage('bcg-scar')">BCG bump, ulcer, or scar</button>
+                <button type="button" class="symptom-btn" data-tier="green" data-id="mild-cold" aria-pressed="false" onclick="selectTriage('mild-cold')">Mild cold without high fever</button>
+              </div>
+            </div>
+
+            <div class="symptom-group-card">
+              <span class="figure-label">Worth Calling the Paediatrician (Amber)</span>
+              <div class="symptom-chip-list">
+                <button type="button" class="symptom-btn" data-tier="amber" data-id="fever-48" aria-pressed="false" onclick="selectTriage('fever-48')">Fever &gt; 48 hours</button>
+                <button type="button" class="symptom-btn" data-tier="amber" data-id="pus-swelling" aria-pressed="false" onclick="selectTriage('pus-swelling')">Spreading redness, swelling, or pus</button>
+                <button type="button" class="symptom-btn" data-tier="amber" data-id="crying-3h" aria-pressed="false" onclick="selectTriage('crying-3h')">Inconsolable crying &gt; 3 hours</button>
+                <button type="button" class="symptom-btn" data-tier="amber" data-id="missed-dose" aria-pressed="false" onclick="selectTriage('missed-dose')">Missed or delayed vaccine visit</button>
+              </div>
+            </div>
+
+            <div class="symptom-group-card">
+              <span class="figure-label">Emergency Red Flags (Red)</span>
+              <div class="symptom-chip-list">
+                <button type="button" class="symptom-btn" data-tier="red" data-id="breathing" aria-pressed="false" onclick="selectTriage('breathing')">Breathing difficulty or blue/pale color</button>
+                <button type="button" class="symptom-btn" data-tier="red" data-id="lethargy" aria-pressed="false" onclick="selectTriage('lethargy')">Unresponsive or unable to wake/feed</button>
+                <button type="button" class="symptom-btn" data-tier="red" data-id="allergy" aria-pressed="false" onclick="selectTriage('allergy')">Hives, facial swelling, or seizures</button>
+                <button type="button" class="symptom-btn" data-tier="red" data-id="under3m-fever" aria-pressed="false" onclick="selectTriage('under3m-fever')">Fever under 3 months (≥ 38.0°C / 100.4°F)</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="triage-result-panel" id="triage-result-panel" data-tier="green" aria-live="polite">
+            <!-- Populated by JS -->
+          </aside>
+        </div>
+
+        <div class="callout" data-status="amber" style="margin-top:var(--space-lg);">
+          <div class="callout-title">
+            <i data-lucide="alert-circle" style="width:18px;height:18px;" aria-hidden="true"></i>
+            Medication Dosing Safety Guardrail
+          </div>
+          <p>
+            This guide never calculates or recommends paracetamol (acetaminophen) or ibuprofen doses. Safe infant dosing depends on exact weight-based tables approved by your treating paediatrician. Always confirm any fever-relief medicine and dose directly with your clinic.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 3: Six Reassuring Parent FAQs -->
+      <section class="band-wash" id="faqs" aria-labelledby="faqs-heading">
+        <div class="section-header">
+          <span class="kicker">Standard 6-Part Parent FAQ Format</span>
+          <h2 class="section-title" id="faqs-heading">Answers to the six questions new parents ask most often</h2>
+          <p class="lede">
+            Each answer follows the clinic’s reassuring structure: a calm opening summary, Green at-home steps, Amber clinician-call signs, Red emergency flags, schedule context notes, and the exact source reference.
+          </p>
+        </div>
+
+        <div class="control-bar">
+          <div class="segmented-group" role="group" aria-label="Filter FAQs by topic">
+            <button type="button" class="seg-btn" data-faq-filter="all" aria-pressed="true" onclick="filterFaqs('all')">All 6 FAQs</button>
+            <button type="button" class="seg-btn" data-faq-filter="schedule" aria-pressed="false" onclick="filterFaqs('schedule')">Schedule &amp; Brands</button>
+            <button type="button" class="seg-btn" data-faq-filter="reactions" aria-pressed="false" onclick="filterFaqs('reactions')">Reactions &amp; BCG</button>
+            <button type="button" class="seg-btn" data-faq-filter="safety" aria-pressed="false" onclick="filterFaqs('safety')">Delays &amp; Triage</button>
+          </div>
+          <button type="button" class="btn btn-secondary" id="toggle-all-faqs-btn" onclick="toggleAllFaqs()">Expand all FAQs</button>
+        </div>
+
+        <div class="faq-list" id="faq-list">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- Section 4: Clinical Guardrails, Source Readiness & Sign-Off -->
+      <section id="guardrails" aria-labelledby="guardrails-heading">
+        <div class="section-header">
+          <span class="kicker">Vault Architecture &amp; Source Checklist</span>
+          <h2 class="section-title" id="guardrails-heading">How this guide stays safe—and which newborn topics require your clinic’s PDFs</h2>
+          <p class="lede">
+            To prevent medical hallucinations, answers stay strictly inside verified source documents. Track which authoritative newborn care PDFs are confirmed for your family or clinic below.
+          </p>
+        </div>
+
+        <div class="two-col-section card-wrapper">
+          <div class="rule-list">
+            <h3 class="subhead" style="margin-bottom:var(--space-xs);">Four Core Clinical Communication Rules</h3>
+            <article class="rule-item">
+              <span class="figure-label">Rule 1 · Zero Hallucination Policy</span>
+              <p>Only facts, thresholds, and steps present in verified vault sources are cited. Missing details are flagged explicitly: “This specific detail is not covered in the current vault sources. Please verify directly with your paediatrician.”</p>
+            </article>
+            <article class="rule-item">
+              <span class="figure-label">Rule 2 · Calm Empathy First</span>
+              <p>First-time parents are often sleep-deprived and worried. Every answer opens with a brief, calm reassurance before practical steps—avoiding alarmist wording, blame, or dense jargon.</p>
+            </article>
+            <article class="rule-item">
+              <span class="figure-label">Rule 3 · Traffic Light Triage</span>
+              <p>Every clinical topic classifies guidance into Green (normal / monitor at home), Amber (call the paediatrician), and Red (seek immediate emergency care).</p>
+            </article>
+            <article class="rule-item">
+              <span class="figure-label">Rule 4 · No Dosing Guesswork</span>
+              <p>Medication doses (paracetamol/acetaminophen, ibuprofen, drops, or antibiotics) are never calculated unless a clinician-approved weight-based table is explicitly uploaded.</p>
+            </article>
+          </div>
+
+          <div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-sm);margin-bottom:var(--space-sm);">
+              <h3 class="subhead">Priority Newborn Care Source Checklist</h3>
+              <span class="chip" data-status="info" id="checklist-count-chip">2 of 6 verified</span>
+            </div>
+            <div class="checklist-table" id="source-checklist">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Clinician Sign-Off & Export -->
+        <div class="signoff-panel" style="margin-top:var(--space-xl);">
+          <div class="card-inner-split">
+            <div style="display:grid;gap:var(--space-xs);">
+              <span class="kicker">Clinician Verification &amp; Parent Handout</span>
+              <h3 class="subhead">Personalize &amp; export a plain-text parent summary</h3>
+              <p style="color:var(--on-surface-variant);font-size:0.9375rem;">
+                Before sharing immunization guidance, add your treating clinic’s schedule preference and fever-evaluation instructions, then download a clean summary with your visit status.
+              </p>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="clinic-schedule-input">Local Schedule / Brand Track</label>
+                <select id="clinic-schedule-input" onchange="saveClinicianNotes()">
+                  <option value="India IAP / ACVIP (Private Clinic)">India IAP / ACVIP (Private Clinic)</option>
+                  <option value="India UIP (National Public Schedule)">India UIP (National Public Schedule)</option>
+                  <option value="US / AAP Immunization Schedule">US / AAP Immunization Schedule</option>
+                  <option value="Custom / Catch-up Plan with Paediatrician">Custom / Catch-up Plan with Paediatrician</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="clinic-doctor-input">Paediatrician / Clinic Note (Optional)</label>
+                <input type="text" id="clinic-doctor-input" placeholder="e.g., Dr. Rao · Call 24h triage line for fever" oninput="saveClinicianNotes()">
+              </div>
+              <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary" onclick="exportParentHandout()">
+                  <i data-lucide="download" style="width:16px;height:16px;" aria-hidden="true"></i>
+                  Export Parent Summary (.txt)
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="inline-feedback" id="export-feedback" role="status" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- Sources Footer -->
+      <footer class="sources-footer">
+        <span class="figure-label">Verified Sources &amp; Reference Attribution</span>
+        <p>
+          Grounded strictly in <strong>00_Master_Prompt_and_Newborn_Protocol_Template</strong> (Paediatrics Newborn Care: 0–12 Months) and <strong>01_Newborn_Immunization_Milestones_and_Reassurance_Template</strong>, alongside authoritative companion references listed for vault completeness: World Health Organization Essential Newborn Care 1 &amp; 2 (2024 Provider Guides), WHO Essential Newborn Care Operational Guidance, American Academy of Pediatrics Safe Sleep and HealthyChildren.org guidance, and Indian Academy of Pediatrics / Universal Immunization Programme schedules.
+        </p>
+        <p style="font-size:0.875rem;">
+          Medical disclaimer: This interactive reference is designed for calm parent orientation and clinic workflow support. It does not replace individualized assessment or prescription dosing by your treating paediatrician.
+        </p>
+      </footer>
+
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    // --- Grounded Data Definitions (using backtick literals for apostrophe safety) ---
+    const MILESTONES = [
+      {
+        id: `birth`,
+        age: `At Birth`,
+        windowLabel: `Ideally within 24 hours`,
+        usAge: `At Birth (US / AAP)`,
+        summaryIndia: `BCG, OPV-0, Hepatitis B birth dose`,
+        summaryUs: `Hepatitis B birth dose; RSV option per season`,
+        reassurance: `Your newborn receives their very first protective doses right in the hospital so they have early protection before going home.`,
+        vaccinesIndia: [
+          { name: `BCG (Bacillus Calmette–Guérin)`, detail: `Protects against severe tuberculosis. Typically forms a small bump, ulcer, or scar on the arm over several weeks.` },
+          { name: `OPV-0 (Zero Oral Polio Dose)`, detail: `Gentle oral drops given at birth under India UIP/IAP newborn protocols.` },
+          { name: `Hepatitis B Birth Dose`, detail: `First dose given ideally within 24 hours of delivery to protect against Hepatitis B transmission.` }
+        ],
+        vaccinesUs: [
+          { name: `Hepatitis B Birth Dose`, detail: `Recommended within 24 hours of birth in US/AAP schedules.` },
+          { name: `RSV Immunization Options`, detail: `US/AAP schedules include seasonal infant RSV antibody or maternal vaccine pathways; BCG and OPV-0 are generally not part of routine US birth schedules.` }
+        ],
+        comparisonNote: `India (UIP/IAP) routinely gives BCG, OPV-0, and Hepatitis B at birth. US/AAP schedules focus on the Hepatitis B birth dose and RSV immunization options rather than BCG or oral polio.`,
+        verifyPrompt: `Confirm your hospital discharge card lists the exact birth date, batch details, and whether any birth dose was deferred.`
+      },
+      {
+        id: `6w`,
+        age: `6 Weeks`,
+        windowLabel: `Primary Series · Dose 1`,
+        usAge: `2 Months (US / AAP cadence)`,
+        summaryIndia: `DTaP/DTwP or Combo, PCV, Rotavirus`,
+        summaryUs: `2-month primary visit (combo + PCV + Rotavirus)`,
+        reassurance: `This visit starts your baby’s primary protection series. Combining multiple antigens into one injection reduces the total number of needle pokes.`,
+        vaccinesIndia: [
+          { name: `DTaP / DTwP or Pentavalent / Hexavalent`, detail: `Covers diphtheria, tetanus, pertussis, Hib, Hepatitis B, and IPV as applicable depending on whether your clinic uses UIP Pentavalent or private Hexavalent combinations.` },
+          { name: `PCV (Pneumococcal Conjugate Vaccine)`, detail: `Dose 1 protecting against pneumococcal infections.` },
+          { name: `Oral Rotavirus Vaccine`, detail: `Oral drops protecting against severe infant rotavirus diarrhea.` }
+        ],
+        vaccinesUs: [
+          { name: `2-Month Primary Series`, detail: `US/AAP uses a 2-, 4-, and 6-month cadence for DTaP, Hib, IPV, PCV, and Rotavirus rather than 6, 10, and 14 weeks.` }
+        ],
+        comparisonNote: `India uses a 6-, 10-, and 14-week interval, whereas US/AAP schedules space primary doses at 2, 4, and 6 months. Combination brand names vary by clinic formulation.`,
+        verifyPrompt: `Confirm with your paediatrician which combination formulation (Pentavalent vs. Hexavalent, DTwP vs. DTaP) your clinic records.`
+      },
+      {
+        id: `10w`,
+        age: `10 Weeks`,
+        windowLabel: `Primary Series · Dose 2`,
+        usAge: `4 Months (US / AAP cadence)`,
+        summaryIndia: `DTaP/DTwP or Combo, PCV, Rotavirus`,
+        summaryUs: `4-month primary visit (Dose 2)`,
+        reassurance: `Dose 2 builds steadily on the immune response started at 6 weeks—given at least 4 weeks after the first primary visit.`,
+        vaccinesIndia: [
+          { name: `DTaP / DTwP or Combination Dose 2`, detail: `Scheduled at least 4 weeks after Dose 1 to reinforce protection against diphtheria, tetanus, pertussis, and companion antigens.` },
+          { name: `PCV Dose 2`, detail: `Second primary dose of pneumococcal conjugate vaccine (per applicable schedule).` },
+          { name: `Oral Rotavirus Dose 2`, detail: `Second oral rotavirus dose.` }
+        ],
+        vaccinesUs: [
+          { name: `4-Month Primary Visit`, detail: `Equivalent second primary series checkpoint in US/AAP protocols.` }
+        ],
+        comparisonNote: `Maintain at least a 4-week minimum interval after Dose 1. Always keep the same brand family when advised by your paediatrician, or confirm acceptable interchangeability.`,
+        verifyPrompt: `Confirm exact spacing (minimum 4 weeks from Dose 1) and PCV dose schedule used in your state or clinic.`
+      },
+      {
+        id: `14w`,
+        age: `14 Weeks`,
+        windowLabel: `Primary Series · Dose 3`,
+        usAge: `6 Months (US / AAP cadence)`,
+        summaryIndia: `DTaP/DTwP or Combo, PCV, Rotavirus`,
+        summaryUs: `6-month primary visit (Dose 3)`,
+        reassurance: `Completing Dose 3 finishes your baby’s initial primary series, giving durable baseline immunity through the middle of the first year.`,
+        vaccinesIndia: [
+          { name: `DTaP / DTwP or Combination Dose 3`, detail: `Completes the 6/10/14-week primary DTP-containing series.` },
+          { name: `PCV Dose 3`, detail: `Third dose in schedules following a 3-dose primary series (confirm local UIP vs. IAP schedule).` },
+          { name: `Oral Rotavirus Dose 3`, detail: `Third oral rotavirus dose (depending on 2-dose vs. 3-dose rotavirus brand).` }
+        ],
+        vaccinesUs: [
+          { name: `6-Month Primary Visit`, detail: `Completes the US/AAP 2/4/6-month primary series alongside seasonal Influenza starting at 6 months.` }
+        ],
+        comparisonNote: `Some rotavirus products are 2-dose and others are 3-dose; similarly, PCV schedules vary between 2+1 and 3+1 regimens depending on UIP vs. IAP guidance.`,
+        verifyPrompt: `Verify whether your rotavirus product uses 2 or 3 doses and when your PCV booster is scheduled.`
+      },
+      {
+        id: `6m`,
+        age: `6 Months`,
+        windowLabel: `Mid-Year Protection`,
+        usAge: `6 Months (Flu + Primary Dose 3)`,
+        summaryIndia: `Influenza (Dose 1), Typhoid Conjugate Vaccine (TCV)`,
+        summaryUs: `First annual Influenza (2 doses ~4 wks apart first time)`,
+        reassurance: `At 6 months, babies begin interacting more with family and the world around them, making seasonal flu protection—and typhoid protection in India—timely.`,
+        vaccinesIndia: [
+          { name: `Annual Influenza Vaccine (Dose 1)`, detail: `First seasonal flu shot; first-time recipients need a second priming dose about 4 weeks later.` },
+          { name: `Typhoid Conjugate Vaccine (TCV)`, detail: `Included at 6 months per Indian Academy of Pediatrics (IAP) guidance.` }
+        ],
+        vaccinesUs: [
+          { name: `Annual Influenza Vaccine`, detail: `First seasonal flu dose at 6 months (with second dose ~4 weeks later for first-time recipients). TCV is not part of routine US/AAP infant schedules.` }
+        ],
+        comparisonNote: `Both IAP and AAP begin annual Influenza vaccination at 6 months (with a second dose ~4 weeks later for first-time recipients). TCV at 6 months is specific to IAP guidance.`,
+        verifyPrompt: `Book the second priming Influenza dose ~4 weeks later if this is your baby’s first flu season.`
+      },
+      {
+        id: `9-12m`,
+        age: `9–12 Months`,
+        windowLabel: `Late First-Year Boosters`,
+        usAge: `12 Months (MMR, PCV booster, HepA)`,
+        summaryIndia: `MR / MMR Dose 1, PCV booster, Hepatitis A`,
+        summaryUs: `MMR Dose 1, PCV booster, Hepatitis A at 12 months`,
+        reassurance: `As maternal antibodies naturally fade toward your baby’s first birthday, these doses step in to protect against measles, rubella, pneumococcus, and Hepatitis A.`,
+        vaccinesIndia: [
+          { name: `Measles-Rubella (MR) / MMR Dose 1`, detail: `Protects against measles and rubella (and mumps in MMR). Timing varies between 9 months (UIP/IAP MR/MMR) and 12 months depending on guideline track.` },
+          { name: `PCV Booster`, detail: `Booster pneumococcal dose where applicable per UIP/IAP schedule.` },
+          { name: `Hepatitis A`, detail: `Recommended per IAP or state guidance starting around 12 months.` }
+        ],
+        vaccinesUs: [
+          { name: `12-Month Milestone`, detail: `US/AAP schedules routinely give MMR Dose 1, Hepatitis A, and PCV booster at 12 months (rather than 9 months).` }
+        ],
+        comparisonNote: `Exact timing of MR vs. MMR Dose 1 varies between India UIP (9 months MR), IAP (9 months MMR), and US/AAP (12 months MMR).`,
+        verifyPrompt: `Confirm exact 9-month vs. 12-month timing for MR/MMR and Hepatitis A formulation (live vs. inactivated) with your paediatrician.`
+      }
+    ];
+
+    const TRIAGE_ITEMS = {
+      'mild-fever': {
+        tier: `green`,
+        chip: `GREEN · Normal / Monitor at Home`,
+        title: `Mild low-grade fever and fussiness within 24–48 hours`,
+        reassurance: `A low-grade fever or extra sleepiness and clinginess right after shots is a common, expected sign that your baby’s immune system is building protection.`,
+        steps: [
+          `Keep your baby comfortably dressed—do not over-bundle.`,
+          `Offer frequent breastfeeds or regular feeds to keep them hydrated and comforted.`,
+          `Hold, cuddle, and monitor temperature and alertness over the next 24–48 hours.`,
+          `Do NOT calculate or give paracetamol/ibuprofen doses on your own; use only weight-based instructions provided by your paediatrician.`
+        ],
+        escalate: `Call your paediatrician (Amber) if fever lasts beyond 48 hours or rises above your clinic’s threshold, or seek urgent care (Red) if your baby is under 3 months with fever ≥ 38.0°C (100.4°F).`
+      },
+      'site-redness': {
+        tier: `green`,
+        chip: `GREEN · Normal / Monitor at Home`,
+        title: `Mild redness, warmth, or tenderness at the injection site`,
+        reassurance: `Local soreness or slight redness where the needle went in is expected and typically settles over 1–2 days.`,
+        steps: [
+          `Handle the thigh or arm gently during diaper changes and dressing.`,
+          `Avoid rubbing, massaging, or squeezing the injection spot.`,
+          `Do not apply unprescribed creams or home remedies.`
+        ],
+        escalate: `Call your paediatrician (Amber) if swelling expands, redness keeps spreading, or pus appears.`
+      },
+      'bcg-scar': {
+        tier: `green`,
+        chip: `GREEN · Normal / Monitor at Home`,
+        title: `Small bump, shallow ulcer, or scar at the BCG site`,
+        reassurance: `A small bump that gradually turns into a tiny sore and heals into a flat scar over several weeks is the normal, expected evolution of the BCG vaccine.`,
+        steps: [
+          `Keep the area clean and dry during routine baths.`,
+          `Do NOT squeeze, pop, scratch, or bandage the bump tightly.`,
+          `Do NOT apply unprescribed ointments, powders, or antiseptics.`
+        ],
+        escalate: `Call your paediatrician (Amber) if you notice spreading redness, significant pus, or unusually large swelling in the arm or underarm.`
+      },
+      'mild-cold': {
+        tier: `green`,
+        chip: `GREEN · Safe to Proceed Usually`,
+        title: `Mild cold symptoms without high fever before an appointment`,
+        reassurance: `A mild runny nose or light cough without high fever is generally not a reason to delay routine vaccines, though your clinician will examine your baby first.`,
+        steps: [
+          `Keep your scheduled vaccination appointment and tell the nurse or doctor about the mild cold.`,
+          `Check your baby’s temperature before heading to the clinic.`,
+          `Follow your paediatrician’s on-site assessment if they recommend proceeding or briefly waiting.`
+        ],
+        escalate: `Seek urgent evaluation (Red) if your baby develops fast breathing, chest indrawing, or difficulty feeding.`
+      },
+      'fever-48': {
+        tier: `amber`,
+        chip: `AMBER · Call the Paediatrician`,
+        title: `Fever lasting beyond 48 hours or above local threshold`,
+        reassurance: `Most vaccine-related fevers fade within two days. A fever lingering past 48 hours deserves a prompt check-in with your paediatrician to rule out another mild infection.`,
+        steps: [
+          `Write down when the fever started, the thermometer readings, and how well your baby is feeding and wetting diapers.`,
+          `Call your paediatrician’s office for same-day guidance.`,
+          `Ask specifically whether your baby needs an in-person check or weight-verified fever care.`
+        ],
+        escalate: `Go to emergency immediately (Red) if your baby is under 3 months with fever ≥ 38.0°C (100.4°F), becomes hard to wake, or breathes rapidly.`
+      },
+      'pus-swelling': {
+        tier: `amber`,
+        chip: `AMBER · Call the Paediatrician`,
+        title: `Increasing swelling, pus, or spreading redness at the site`,
+        reassurance: `Mild local tenderness is expected, but warmth and redness that keeps expanding or oozes pus should be examined by your paediatrician.`,
+        steps: [
+          `Note the edges of the redness and whether it has grown over several hours.`,
+          `Keep the skin clean and untouched—do not squeeze or drain pus at home.`,
+          `Call your paediatrician for a same-day inspection.`
+        ],
+        escalate: `Go to emergency immediately (Red) if accompanied by high lethargy, poor feeding, or generalized hives/swelling.`
+      },
+      'crying-3h': {
+        tier: `amber`,
+        chip: `AMBER · Call the Paediatrician`,
+        title: `Persistent inconsolable crying lasting more than 3 hours`,
+        reassurance: `Short bouts of fussiness are normal, but continuous high-pitched or inconsolable crying for over 3 hours is an important reason to call your doctor.`,
+        steps: [
+          `Note the exact start time of the crying episode and check your baby’s temperature.`,
+          `Try gentle skin-to-skin holding and feeding while calling your paediatrician.`,
+          `Share which vaccine visit your baby just had so the doctor can log and evaluate the reaction.`
+        ],
+        escalate: `Go to emergency immediately (Red) if crying switches to limpness, unresponsiveness, seizures, or breathing trouble.`
+      },
+      'missed-dose': {
+        tier: `amber`,
+        chip: `AMBER · Call to Rebook Catch-Up`,
+        title: `Missed or delayed vaccination appointment`,
+        reassurance: `Take a deep breath—you do NOT have to restart the vaccine series from scratch. Interrupted schedules simply pick up from the next due dose.`,
+        steps: [
+          `Call your paediatrician or clinic to book the earliest convenient catch-up slot.`,
+          `Bring your baby’s vaccination card so the team can calculate minimum safe intervals.`,
+          `Ask if multiple catch-up doses can be given safely at the same visit.`
+        ],
+        escalate: `Not an emergency on its own; verify exact catch-up timing with your paediatrician.`
+      },
+      'breathing': {
+        tier: `red`,
+        chip: `RED · Go to Emergency Immediately`,
+        title: `Difficulty breathing, fast breathing, chest indrawing, or pale/blue color`,
+        reassurance: `Any sign that your baby is working hard to breathe or changing color requires immediate hospital evaluation—do not wait for a callback.`,
+        steps: [
+          `Proceed directly to the nearest emergency department or call emergency medical services right now.`,
+          `Look for nostrils flaring, ribs pulling inward (chest indrawing), grunting, or bluish/pale lips and skin.`,
+          `Bring your baby’s vaccination record card with you.`
+        ],
+        escalate: `Immediate emergency care required.`
+      },
+      'lethargy': {
+        tier: `red`,
+        chip: `RED · Go to Emergency Immediately`,
+        title: `Unresponsiveness, extreme lethargy, or inability to wake or feed`,
+        reassurance: `While sleepy naps after vaccines are normal, a baby who cannot be woken up, stays limp, or refuses to feed needs emergency assessment right away.`,
+        steps: [
+          `Seek emergency hospital care immediately.`,
+          `Note when your baby last fed well and had a wet diaper.`,
+          `Do not try to force feeds if your baby is too drowsy to swallow safely.`
+        ],
+        escalate: `Immediate emergency care required.`
+      },
+      'allergy': {
+        tier: `red`,
+        chip: `RED · Go to Emergency Immediately`,
+        title: `Severe allergic reaction (hives, facial/lip swelling, wheezing) or seizures`,
+        reassurance: `Serious allergic reactions are rare and usually happen soon after vaccination, which is why clinics observe briefly—if signs appear at home, seek emergency care at once.`,
+        steps: [
+          `Go to the nearest emergency room or call emergency services immediately.`,
+          `Watch for widespread hives, swollen lips/eyelids, wheezing, or rhythmic jerking/staring spells (seizures).`,
+          `Tell triage staff the exact vaccines given and the time of the appointment.`
+        ],
+        escalate: `Immediate emergency care required.`
+      },
+      'under3m-fever': {
+        tier: `red`,
+        chip: `RED · Go to Emergency Immediately`,
+        title: `Fever ≥ 38.0°C (100.4°F) in an infant under 3 months old`,
+        reassurance: `In newborns under 3 months (including after the 6-week or 10-week shots), a verified fever reaching your urgent threshold always needs prompt medical evaluation to stay safe.`,
+        steps: [
+          `Check temperature accurately and proceed to emergency care or follow your paediatrician’s urgent newborn fever protocol right away.`,
+          `Do NOT give fever medication before evaluation unless explicitly instructed by your physician—it can mask symptoms.`,
+          `Confirm your clinic’s exact measurement method (rectal vs. axillary) directly with your paediatrician.`
+        ],
+        escalate: `Immediate clinical/emergency evaluation required for infants under 3 months.`
+      }
+    };
+
+    const FAQS = [
+      {
+        id: `faq-1`,
+        category: `schedule`,
+        tag: `Birth & First Year`,
+        question: `1. What vaccines does my newborn need right after birth, and why are there so many shots in the first year?`,
+        reassurance: `It is completely normal to wonder why tiny babies get several vaccines so early—these doses are timed for the exact weeks when newborn protection from pregnancy begins to fade.`,
+        green: [
+          `At birth (ideally within 24 hours in India IAP/UIP): BCG (tuberculosis), OPV-0 (zero oral polio dose), and the Hepatitis B birth dose.`,
+          `Later first-year milestones build protection at 6, 10, and 14 weeks (primary series), 6 months (Influenza and IAP Typhoid Conjugate Vaccine), and 9–12 months (MR/MMR, PCV booster, Hepatitis A).`,
+          `Keep your baby’s immunization record safe and offer extra cuddles and feeds after each visit.`
+        ],
+        amber: [
+          `Any birth dose was missed or delayed due to NICU stay or early discharge—ask your paediatrician for the catch-up plan.`,
+          `You are unsure whether your baby received UIP public-clinic doses or IAP private-clinic combinations.`
+        ],
+        red: [
+          `In the newborn period (< 3 months), seek immediate evaluation for fever meeting your urgent threshold (≥ 38.0°C / 100.4°F), extreme lethargy, poor feeding, or breathing trouble.`
+        ],
+        scheduleNote: `India (UIP/IAP) gives BCG, OPV-0, and HepB at birth; US/AAP schedules give the HepB birth dose and seasonal RSV options rather than BCG or OPV-0.`,
+        source: `01_Newborn_Immunization_Milestones_and_Reassurance_Template & 00_Master_Prompt_and_Newborn_Protocol_Template`
+      },
+      {
+        id: `faq-2`,
+        category: `schedule`,
+        tag: `6/10/14 Weeks & Brands`,
+        question: `2. How do the 6-, 10-, and 14-week visits fit together, and why might brand names sound different?`,
+        reassurance: `Think of the 6-, 10-, and 14-week visits as three building blocks of the same protective shield—different clinic brand names simply combine those core vaccines in slightly different packages.`,
+        green: [
+          `Each visit delivers primary Dose 1 (6w), Dose 2 (10w, at least 4 weeks later), and Dose 3 (14w): DTaP/DTwP or Pentavalent/Hexavalent combinations, PCV, and oral Rotavirus.`,
+          `Combination shots (like Pentavalent or Hexavalent) safely protect against multiple illnesses in fewer needle pricks.`,
+          `Mild cold symptoms without high fever are generally not a reason to postpone these visits unless your doctor advises otherwise.`
+        ],
+        amber: [
+          `You switched clinics and are unsure which brand or combination (DTwP vs. DTaP, Pentavalent vs. Hexavalent, 2-dose vs. 3-dose Rotavirus) was given previously.`,
+          `Your 10- or 14-week appointment falls slightly late—call to schedule the next dose rather than skipping it.`
+        ],
+        red: [
+          `Breathing difficulty, hives/facial swelling, seizures, unresponsiveness, or fever ≥ 38.0°C (100.4°F) in a baby under 3 months after a visit.`
+        ],
+        scheduleNote: `India uses a 6/10/14-week primary cadence, while US/AAP uses a 2/4/6-month cadence. Specific brand-by-brand interchangeability details are not covered in current vault sources—verify directly with your paediatrician.`,
+        source: `01_Newborn_Immunization_Milestones_and_Reassurance_Template`
+      },
+      {
+        id: `faq-3`,
+        category: `reactions`,
+        tag: `Post-Shot Reactions`,
+        question: `3. Is a mild fever, fussiness, or sleepiness after shots normal?`,
+        reassurance: `Yes—a mild low-grade fever, extra drowsiness, or clinginess for 1 to 2 days is a very common sign that your baby’s body is responding normally to the vaccine.`,
+        green: [
+          `Expect mild low-grade fever, fussiness, sleepiness, or mild redness/tenderness at the injection spot for 24–48 hours.`,
+          `Offer frequent feeds, quiet skin-to-skin comfort, and light, breathable clothing.`,
+          `Do NOT calculate or give paracetamol/acetaminophen or ibuprofen doses from general templates—only use weight-based dosing verified by your paediatrician.`
+        ],
+        amber: [
+          `Fever persists beyond 48 hours or rises above your clinic’s local threshold.`,
+          `Inconsolable crying lasts continuously for more than 3 hours.`,
+          `Injection-site redness keeps spreading or develops increasing swelling or pus.`
+        ],
+        red: [
+          `Fever in a baby under 3 months meeting your urgent evaluation threshold (≥ 38.0°C / 100.4°F; WHO ENC 2 also flags < 35.5°C or > 38°C).`,
+          `Unresponsiveness, inability to wake or feed, breathing difficulty, or seizures.`
+        ],
+        scheduleNote: `Note: Whole-cell DTwP vs. acellular DTaP reactogenicity comparisons and exact clinic temperature-taking methods should be confirmed with your paediatrician if not yet uploaded in the vault.`,
+        source: `01_Newborn_Immunization_Milestones_and_Reassurance_Template & 00_Master_Prompt_and_Newborn_Protocol_Template`
+      },
+      {
+        id: `faq-4`,
+        category: `reactions`,
+        tag: `BCG Care`,
+        question: `4. What is normal with the BCG scar, and should I put anything on it?`,
+        reassurance: `Seeing a small bump or tiny sore appear weeks after the BCG shot often surprises new parents, but it is a completely normal part of how the BCG vaccine heals.`,
+        green: [
+          `A small bump, shallow ulcer, and eventual flat scar developing over weeks is expected.`,
+          `Keep the spot clean and dry during normal bathing.`,
+          `Leave it uncovered and untouched—do NOT squeeze it and do NOT apply unprescribed ointments or creams.`
+        ],
+        amber: [
+          `Spreading redness, noticeable pus, or worsening swelling around the injection site or under the arm.`,
+          `Concern that the sore looks unusually large or infected—call your paediatrician for a quick look.`
+        ],
+        red: [
+          `Baby develops high fever (especially under 3 months), extreme lethargy, poor feeding, or trouble breathing alongside skin swelling.`
+        ],
+        scheduleNote: `BCG is part of the India UIP/IAP birth schedule and is generally not given routinely in US/AAP schedules. Exact timelines for scar healing beyond "over weeks" are not specified in current vault sources—verify directly with your paediatrician.`,
+        source: `01_Newborn_Immunization_Milestones_and_Reassurance_Template`
+      },
+      {
+        id: `faq-5`,
+        category: `safety`,
+        tag: `Missed Appointments`,
+        question: `5. We missed or delayed a vaccination appointment—do we have to start over?`,
+        reassurance: `Please don’t worry or blame yourself—if an appointment is delayed, your baby does NOT need to restart the entire series from the beginning.`,
+        green: [
+          `Your baby’s immune memory from earlier doses still counts; you simply continue with the next dose due.`,
+          `Gather your vaccination card so your clinic can confirm which doses have already been given.`
+        ],
+        amber: [
+          `Call your paediatrician as soon as possible to arrange a catch-up schedule tailored to your baby’s current age.`,
+          `Ask if two due vaccines can safely be given during the same catch-up visit.`
+        ],
+        red: [
+          `If your appointment was postponed because your baby is currently unwell with breathing difficulty, extreme lethargy, or fever under 3 months, seek emergency care right away.`
+        ],
+        scheduleNote: `Exact minimum catch-up intervals by specific age and brand beyond the 4-week Dose 1-to-Dose 2 rule are not covered in the current vault sources. Please verify directly with your paediatrician.`,
+        source: `01_Newborn_Immunization_Milestones_and_Reassurance_Template & 00_Master_Prompt_and_Newborn_Protocol_Template`
+      },
+      {
+        id: `faq-6`,
+        category: `safety`,
+        tag: `Emergency vs. Call`,
+        question: `6. When is a post-vaccine reaction an emergency versus a call to the paediatrician?`,
+        reassurance: `Knowing the exact line between a routine doctor’s call and an emergency room visit takes the guesswork out of stressful moments.`,
+        green: [
+          `Monitor at home when your baby has mild fussiness, sleepiness, low-grade warmth within 24–48 hours, or mild local soreness while still feeding well and waking easily.`
+        ],
+        amber: [
+          `Call your paediatrician for: fever > 48 hours or above your clinic’s threshold; spreading redness, swelling, or pus at the site; or persistent inconsolable crying > 3 hours.`
+        ],
+        red: [
+          `Go to emergency immediately for: difficulty breathing, fast breathing, chest indrawing, or bluish/pale color.`,
+          `Unresponsiveness, extreme lethargy, or inability to wake or feed.`,
+          `Severe allergic reaction (hives, facial/lip swelling, wheezing) or seizures.`,
+          `Fever in a newborn under 3 months meeting your urgent threshold (≥ 38.0°C / 100.4°F).`
+        ],
+        scheduleNote: `Applicable across both India IAP/UIP and US/AAP schedules. Always keep your local paediatrician’s emergency contact and nearest hospital address saved.`,
+        source: `01_Newborn_Immunization_Milestones_and_Reassurance_Template & 00_Master_Prompt_and_Newborn_Protocol_Template`
+      }
+    ];
+
+    const SOURCE_CHECKLIST = [
+      {
+        id: `src-immunization`,
+        title: `Immunization Schedule & Reactions`,
+        status: `Template Loaded`,
+        statusType: `ok`,
+        detail: `01_Newborn_Immunization_Milestones_and_Reassurance_Template covers 0–12m milestones, Green/Amber/Red triage, and dosing guardrail. Layer in local IAP/UIP brand tables.`
+      },
+      {
+        id: `src-fever`,
+        title: `Fever & Temperature Guidelines`,
+        status: `Partial · Upload PDF`,
+        statusType: `info`,
+        detail: `Checklist notes ≥ 38.0°C (100.4°F) in infants under 3 months; WHO ENC 2 notes danger signs < 35.5°C or > 38°C. Upload clinic weight-based fever dosing tables separately.`
+      },
+      {
+        id: `src-sleep`,
+        title: `Sleep Safety & Breathing`,
+        status: `AAP / WHO Cited`,
+        statusType: `ok`,
+        detail: `AAP Safe Sleep ABCs (Alone, Back, Crib; firm surface, room-sharing without bed-sharing, swaddling cutoffs, avoid overheating) & WHO ENC 1/2 breathing checks.`
+      },
+      {
+        id: `src-feeding`,
+        title: `Feeding, Latching & Hydration`,
+        status: `Upload Clinic PDF`,
+        statusType: `amber`,
+        detail: `Priority topic covering wet diapers per day, weight gain expectations, and spit-up vs. projectile vomiting—upload WHO ENC / IAP / AAP feeding handouts to unlock specifics.`
+      },
+      {
+        id: `src-jaundice`,
+        title: `Jaundice & Skin Findings`,
+        status: `Upload Clinic PDF`,
+        statusType: `amber`,
+        detail: `Priority topic covering physiologic jaundice timing, newborn acne, rashes, and cord care (WHO ENC 2 covers cord care & delaying first bath).`
+      },
+      {
+        id: `src-stools`,
+        title: `Stools & Digestion`,
+        status: `Upload Clinic PDF`,
+        statusType: `amber`,
+        detail: `Priority topic covering meconium transition, breastfed vs. formula stool colors, and colic/gas relief—not yet covered in current vault text templates.`
+      }
+    ];
+
+    // --- Application State ---
+    let appState = {
+      scheduleContext: `india`,
+      selectedMilestoneId: `birth`,
+      completedMilestones: [],
+      selectedTriageId: `mild-fever`,
+      faqFilter: `all`,
+      openFaqIds: [`faq-1`],
+      verifiedChecklistIds: [`src-immunization`, `src-sleep`],
+      clinicSchedule: `India IAP / ACVIP (Private Clinic)`,
+      clinicNote: ``
+    };
+
+    // --- Persistence Helpers ---
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Fail quietly in standalone preview
+      }
+    }
+
+    // --- Rendering Functions ---
+    function renderMilestones() {
+      const rail = document.getElementById(`milestone-rail`);
+      const detail = document.getElementById(`milestone-detail`);
+      const ctxBadge = document.getElementById(`context-badge`);
+      const btnIndia = document.getElementById(`ctx-india`);
+      const btnUs = document.getElementById(`ctx-us`);
+      if (!rail || !detail || !ctxBadge || !btnIndia || !btnUs) return;
+
+      const isIndia = appState.scheduleContext === `india`;
+      btnIndia.setAttribute(`aria-pressed`, isIndia ? `true` : `false`);
+      btnUs.setAttribute(`aria-pressed`, !isIndia ? `true` : `false`);
+      ctxBadge.textContent = isIndia ? `Viewing India IAP / UIP Milestones` : `Viewing US / AAP Comparison`;
+
+      rail.innerHTML = MILESTONES.map((m) => {
+        const isSelected = m.id === appState.selectedMilestoneId;
+        const isDone = appState.completedMilestones.includes(m.id);
+        const ageTitle = isIndia ? m.age : m.usAge;
+        const subLine = isIndia ? m.summaryIndia : m.summaryUs;
+        return `
+          <div class="milestone-step ${isSelected ? `active` : ``}" role="listitem">
+            <button
+              type="button"
+              class="milestone-check-btn"
+              aria-pressed="${isDone ? `true` : `false`}"
+              aria-label="Mark ${m.age} visit as ${isDone ? `not completed` : `completed`}"
+              onclick="toggleMilestoneDone('${m.id}')"
+            >
+              ${isDone ? `&#10003;` : ``}
+            </button>
+            <button type="button" class="milestone-select-btn" onclick="selectMilestone('${m.id}')">
+              <span class="milestone-age">${ageTitle}</span>
+              <span class="milestone-summary">${subLine}</span>
+            </button>
+          </div>
+        `;
+      }).join(``);
+
+      const current = MILESTONES.find((m) => m.id === appState.selectedMilestoneId) || MILESTONES[0];
+      const isDone = appState.completedMilestones.includes(current.id);
+      const list = isIndia ? current.vaccinesIndia : current.vaccinesUs;
+
+      detail.innerHTML = `
+        <div class="detail-header">
+          <div>
+            <span class="kicker">${current.windowLabel}</span>
+            <h3 class="subhead" style="margin-top:var(--space-xs);">${isIndia ? current.age : current.usAge}</h3>
+          </div>
+          <span class="chip" data-status="${isDone ? `ok` : `info`}">${isDone ? `Visit Marked Complete` : `Scheduled Milestone`}</span>
+        </div>
+
+        <p>${current.reassurance}</p>
+
+        <ul class="vaccine-list">
+          ${list.map((v) => `
+            <li class="vaccine-item">
+              <span class="vaccine-name">${v.name}</span>
+              <span class="vaccine-desc">${v.detail}</span>
+            </li>
+          `).join(``)}
+        </ul>
+
+        <div class="callout" data-status="info">
+          <div class="callout-title">India (UIP / IAP) vs. US (AAP) Context</div>
+          <p>${current.comparisonNote}</p>
+        </div>
+
+        <p style="font-size:0.9375rem;color:var(--on-surface-variant);">
+          <strong>Verify with your paediatrician:</strong> ${current.verifyPrompt}
+        </p>
+      `;
+
+      const count = appState.completedMilestones.length;
+      const pct = Math.round((count / MILESTONES.length) * 100);
+      const progText = document.getElementById(`milestone-progress-text`);
+      const progBar = document.getElementById(`milestone-progress-bar`);
+      if (progText) progText.textContent = `${count} of ${MILESTONES.length} milestone visits marked complete`;
+      if (progBar) progBar.style.width = `${pct}%`;
+    }
+
+    function renderTriage() {
+      const panel = document.getElementById(`triage-result-panel`);
+      if (!panel) return;
+
+      const btns = document.querySelectorAll(`.symptom-btn`);
+      btns.forEach((btn) => {
+        const active = btn.dataset.id === appState.selectedTriageId;
+        btn.setAttribute(`aria-pressed`, active ? `true` : `false`);
+      });
+
+      const item = TRIAGE_ITEMS[appState.selectedTriageId] || TRIAGE_ITEMS[`mild-fever`];
+      const chipStatus = item.tier === `green` ? `ok` : (item.tier === `amber` ? `amber` : `alert`);
+
+      panel.setAttribute(`data-tier`, item.tier);
+      panel.innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-sm);">
+          <span class="chip" data-status="${chipStatus}">${item.chip}</span>
+        </div>
+        <h3 class="subhead">${item.title}</h3>
+        <p>${item.reassurance}</p>
+        <div>
+          <span class="figure-label" style="display:block;margin-bottom:var(--space-xs);">Recommended Next Steps</span>
+          <ul class="triage-steps">
+            ${item.steps.map((s) => `<li>${s}</li>`).join(``)}
+          </ul>
+        </div>
+        <div style="padding-top:var(--space-sm);border-top:1px solid var(--outline-variant);font-size:0.9375rem;color:var(--on-surface-variant);">
+          <strong>When to escalate:</strong> ${item.escalate}
+        </div>
+      `;
+    }
+
+    function renderFaqs() {
+      const list = document.getElementById(`faq-list`);
+      const toggleBtn = document.getElementById(`toggle-all-faqs-btn`);
+      if (!list) return;
+
+      const filterBtns = document.querySelectorAll(`[data-faq-filter]`);
+      filterBtns.forEach((b) => {
+        b.setAttribute(`aria-pressed`, b.dataset.faqFilter === appState.faqFilter ? `true` : `false`);
+      });
+
+      const visibleFaqs = appState.faqFilter === `all`
+        ? FAQS
+        : FAQS.filter((f) => f.category === appState.faqFilter);
+
+      if (toggleBtn) {
+        const allOpen = visibleFaqs.every((f) => appState.openFaqIds.includes(f.id));
+        toggleBtn.textContent = allOpen ? `Collapse all FAQs` : `Expand all FAQs`;
+      }
+
+      list.innerHTML = visibleFaqs.map((faq) => {
+        const isOpen = appState.openFaqIds.includes(faq.id);
+        return `
+          <article class="faq-card ${isOpen ? `open` : ``}">
+            <button
+              type="button"
+              class="faq-trigger"
+              aria-expanded="${isOpen ? `true` : `false`}"
+              aria-controls="${faq.id}-body"
+              onclick="toggleFaq('${faq.id}')"
+            >
+              <span class="faq-q-wrap">
+                <span class="figure-label">${faq.tag}</span>
+                <span class="faq-q-title">${faq.question}</span>
+              </span>
+              <span class="chip" data-status="info" aria-hidden="true">${isOpen ? `Hide` : `Read`}</span>
+            </button>
+            <div class="faq-body" id="${faq.id}-body" ${isOpen ? `` : `hidden`}>
+              <p class="faq-reassurance">${faq.reassurance}</p>
+              <div class="faq-triage-columns">
+                <div class="triage-box" data-tier="green">
+                  <span class="triage-box-head">What to Do at Home (Green)</span>
+                  <ul>
+                    ${faq.green.map((g) => `<li>${g}</li>`).join(``)}
+                  </ul>
+                </div>
+                <div class="triage-box" data-tier="amber">
+                  <span class="triage-box-head">Call the Paediatrician (Amber)</span>
+                  <ul>
+                    ${faq.amber.map((a) => `<li>${a}</li>`).join(``)}
+                  </ul>
+                </div>
+                <div class="triage-box" data-tier="red">
+                  <span class="triage-box-head">Emergency Red Flags (Red)</span>
+                  <ul>
+                    ${faq.red.map((r) => `<li>${r}</li>`).join(``)}
+                  </ul>
+                </div>
+              </div>
+              <div class="faq-footer-meta">
+                <span><strong>Schedule context:</strong> ${faq.scheduleNote}</span>
+                <span><strong>Source:</strong> ${faq.source}</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById(`source-checklist`);
+      const countChip = document.getElementById(`checklist-count-chip`);
+      if (!container) return;
+
+      const count = appState.verifiedChecklistIds.length;
+      if (countChip) countChip.textContent = `${count} of ${SOURCE_CHECKLIST.length} verified`;
+
+      container.innerHTML = SOURCE_CHECKLIST.map((item) => {
+        const checked = appState.verifiedChecklistIds.includes(item.id);
+        return `
+          <div class="checklist-row">
+            <button
+              type="button"
+              class="milestone-check-btn"
+              aria-pressed="${checked ? `true` : `false`}"
+              aria-label="Toggle ${item.title} verified status"
+              onclick="toggleSourceCheck('${item.id}')"
+            >
+              ${checked ? `&#10003;` : ``}
+            </button>
+            <div style="display:grid;gap:var(--space-xs);">
+              <div class="checklist-row-head">
+                <span style="font-family:var(--font-headline);font-weight:700;font-size:1rem;">${item.title}</span>
+                <span class="chip" data-status="${checked ? `ok` : item.statusType}">${checked ? `Verified in Vault` : item.status}</span>
+              </div>
+              <p style="font-size:0.875rem;color:var(--on-surface-variant);line-height:1.45;">${item.detail}</p>
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function syncClinicianFields() {
+      const sel = document.getElementById(`clinic-schedule-input`);
+      const inp = document.getElementById(`clinic-doctor-input`);
+      if (sel && appState.clinicSchedule) sel.value = appState.clinicSchedule;
+      if (inp && typeof appState.clinicNote === `string`) inp.value = appState.clinicNote;
+    }
+
+    // --- Interactive Handlers (hoisted function declarations) ---
+    function markJumpActive(linkEl) {
+      const links = document.querySelectorAll(`.jump-link`);
+      links.forEach((l) => l.classList.remove(`active`));
+      if (linkEl) linkEl.classList.add(`active`);
+    }
+
+    function setScheduleContext(ctx) {
+      appState.scheduleContext = ctx === `us` ? `us` : `india`;
+      renderMilestones();
+      persistState();
+    }
+
+    function selectMilestone(id) {
+      appState.selectedMilestoneId = id;
+      renderMilestones();
+      persistState();
+    }
+
+    function toggleMilestoneDone(id) {
+      const idx = appState.completedMilestones.indexOf(id);
+      if (idx === -1) {
+        appState.completedMilestones.push(id);
+      } else {
+        appState.completedMilestones.splice(idx, 1);
+      }
+      renderMilestones();
+      persistState();
+    }
+
+    function resetMilestones(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to clear`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset tracker`;
+      appState.completedMilestones = [];
+      renderMilestones();
+      persistState();
+    }
+
+    function selectTriage(id) {
+      appState.selectedTriageId = id;
+      renderTriage();
+      persistState();
+    }
+
+    function filterFaqs(category) {
+      appState.faqFilter = category;
+      renderFaqs();
+      persistState();
+    }
+
+    function toggleFaq(id) {
+      const idx = appState.openFaqIds.indexOf(id);
+      if (idx === -1) {
+        appState.openFaqIds.push(id);
+      } else {
+        appState.openFaqIds.splice(idx, 1);
+      }
+      renderFaqs();
+      persistState();
+    }
+
+    function toggleAllFaqs() {
+      const visibleFaqs = appState.faqFilter === `all`
+        ? FAQS
+        : FAQS.filter((f) => f.category === appState.faqFilter);
+      const allOpen = visibleFaqs.every((f) => appState.openFaqIds.includes(f.id));
+      if (allOpen) {
+        const visibleIds = visibleFaqs.map((f) => f.id);
+        appState.openFaqIds = appState.openFaqIds.filter((id) => !visibleIds.includes(id));
+      } else {
+        visibleFaqs.forEach((f) => {
+          if (!appState.openFaqIds.includes(f.id)) appState.openFaqIds.push(f.id);
+        });
+      }
+      renderFaqs();
+      persistState();
+    }
+
+    function toggleSourceCheck(id) {
+      const idx = appState.verifiedChecklistIds.indexOf(id);
+      if (idx === -1) {
+        appState.verifiedChecklistIds.push(id);
+      } else {
+        appState.verifiedChecklistIds.splice(idx, 1);
+      }
+      renderChecklist();
+      persistState();
+    }
+
+    function saveClinicianNotes() {
+      const sel = document.getElementById(`clinic-schedule-input`);
+      const inp = document.getElementById(`clinic-doctor-input`);
+      if (sel) appState.clinicSchedule = sel.value;
+      if (inp) appState.clinicNote = inp.value;
+      persistState();
+    }
+
+    function exportParentHandout() {
+      const feedback = document.getElementById(`export-feedback`);
+      const lines = [
+        `NEWBORN CARE & IMMUNIZATION PARENT SUMMARY (0-12 MONTHS)`,
+        `=======================================================`,
+        `Selected Schedule Track: ${appState.clinicSchedule}`,
+        `Doctor / Clinic Sign-Off Note: ${appState.clinicNote || `Confirm local UIP/IAP vs. private-brand selections and clinic-specific fever instructions.`}`,
+        ``,
+        `VISIT COMPLETION TRACKER`,
+        ...MILESTONES.map((m) => {
+          const done = appState.completedMilestones.includes(m.id) ? `[DONE]` : `[    ]`;
+          return `${done} ${m.age}: ${m.summaryIndia}`;
+        }),
+        ``,
+        `SAFETY-FIRST TRAFFIC LIGHT TRIAGE`,
+        `- GREEN (Normal / Monitor): Mild low-grade fever, fussiness, or sleepiness for 24-48h; mild local soreness; normal BCG bump/ulcer/scar evolution without squeezing or unprescribed ointments.`,
+        `- AMBER (Call Paediatrician): Fever > 48h or above local threshold; spreading redness, swelling, or pus; persistent inconsolable crying > 3h; missed appointments (catch-up does not restart from scratch).`,
+        `- RED (Emergency Care): Difficulty/fast breathing, chest indrawing, bluish/pale color; unresponsiveness or inability to wake/feed; hives, facial/lip swelling, wheezing, or seizures; fever >= 38.0C (100.4F) under 3 months.`,
+        ``,
+        `DOSING GUARDRAIL: Never guess paracetamol/acetaminophen or ibuprofen doses; use only weight-based tables verified by your paediatrician.`,
+        ``,
+        `Sources: 00_Master_Prompt_and_Newborn_Protocol_Template & 01_Newborn_Immunization_Milestones_and_Reassurance_Template.`
+      ];
+      const textContent = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: textContent,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `newborn-immunization-parent-guide.txt`
+        });
+        if (feedback) feedback.textContent = `Parent summary exported as newborn-immunization-parent-guide.txt.`;
+        return;
+      }
+
+      const blob = new Blob([textContent], { type: `text/plain;charset=utf-8` });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement(`a`);
+      a.href = url;
+      a.download = `newborn-immunization-parent-guide.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      if (feedback) feedback.textContent = `Parent summary exported as newborn-immunization-parent-guide.txt.`;
+    }
+
+    // --- Initialization ---
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              ...appState,
+              ...saved,
+              completedMilestones: Array.isArray(saved.completedMilestones) ? saved.completedMilestones : appState.completedMilestones,
+              openFaqIds: Array.isArray(saved.openFaqIds) ? saved.openFaqIds : appState.openFaqIds,
+              verifiedChecklistIds: Array.isArray(saved.verifiedChecklistIds) ? saved.verifiedChecklistIds : appState.verifiedChecklistIds
+            };
+          }
+        }
+      } catch (err) {
+        // Proceed with default state
+      }
+
+      renderMilestones();
+      renderTriage();
+      renderFaqs();
+      renderChecklist();
+      syncClinicianFields();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
